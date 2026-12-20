@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Dashboard interativo com dados de APIs públicas.">
+  <title>Dashboard Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Dashboard Hub - início">
+        <span class="brand-mark">H</span>
+        <span>dashboard<span class="brand-light">hub</span></span>
+      </a>
+      <div class="topbar-actions">
+        <span class="live-indicator"><span></span> Dados ao vivo</span>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Alternar tema">
+          <span id="themeIcon">☾</span><span class="theme-label">Tema</span>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section class="welcome">
+        <div>
+          <p class="eyebrow">CENTRAL DE INFORMAÇÕES</p>
+          <h1>Seu mundo,<br><span>em um só lugar.</span></h1>
+          <p class="welcome-copy">Consulte informações em tempo real usando APIs públicas.</p>
+        </div>
+        <div class="date-chip"><span class="date-dot"></span><span id="todayDate">Carregando data...</span></div>
+      </section>
+
+      <section class="dashboard-grid" aria-label="Painel de informações">
+        <article class="card weather-card">
+          <div class="card-heading">
+            <div><span class="card-kicker">TEMPO AGORA</span><h2>Clima em Goiânia</h2></div>
+            <span class="card-icon">☀</span>
+          </div>
+          <div id="weatherContent" class="weather-content">
+            <div class="loading"><span class="spinner"></span> Buscando clima...</div>
+          </div>
+          <p class="card-footnote">Fonte: Open-Meteo · Goiânia, GO</p>
+        </article>
+
+        <article class="card currency-card">
+          <div class="card-heading">
+            <div><span class="card-kicker">MERCADO</span><h2>Cotação de moedas</h2></div>
+            <span class="card-icon">↗</span>
+          </div>
+          <div id="currencyContent">
+            <div class="loading"><span class="spinner"></span> Consultando cotações...</div>
+          </div>
+          <p class="card-footnote">Fonte: AwesomeAPI · valores em reais</p>
+        </article>
+
+        <article class="card pokemon-card">
+          <div class="card-heading">
+            <div><span class="card-kicker">POKÉDEX</span><h2>Encontre um Pokémon</h2></div>
+            <span class="card-icon">◉</span>
+          </div>
+          <form id="pokemonForm" class="search-form">
+            <label class="sr-only" for="pokemonInput">Nome ou número do Pokémon</label>
+            <input id="pokemonInput" type="text" placeholder="Ex.: pikachu ou 25" autocomplete="off" required>
+            <button type="submit" aria-label="Pesquisar Pokémon">Buscar</button>
+          </form>
+          <div id="pokemonResult" class="pokemon-result">
+            <div class="empty-state">Digite um nome para descobrir seu Pokémon.</div>
+          </div>
+          <p class="card-footnote">Fonte: PokéAPI · pesquisa por nome ou número</p>
+        </article>
+
+        <article class="card cep-card">
+          <div class="card-heading">
+            <div><span class="card-kicker">LOCALIZAÇÃO</span><h2>Consulta de CEP</h2></div>
+            <span class="card-icon">⌖</span>
+          </div>
+          <form id="cepForm" class="search-form">
+            <label class="sr-only" for="cepInput">CEP com oito números</label>
+            <input id="cepInput" type="text" inputmode="numeric" maxlength="9" placeholder="Digite um CEP" required>
+            <button type="submit">Consultar</button>
+          </form>
+          <div id="cepResult" class="cep-result">
+            <div class="empty-state">O endereço aparecerá aqui.</div>
+          </div>
+          <p class="card-footnote">Fonte: BrasilAPI · informe 8 números</p>
+        </article>
+
+        <article class="card dog-card">
+          <div class="card-heading">
+            <div><span class="card-kicker">PAUSA FOFA</span><h2>Dog do momento</h2></div>
+            <span class="card-icon">♡</span>
+          </div>
+          <div id="dogContent" class="dog-image-wrap">
+            <div class="loading"><span class="spinner"></span> Procurando um dog...</div>
+          </div>
+          <button id="newDogButton" class="secondary-button" type="button">↻  Novo doguinho</button>
+          <p class="card-footnote">Fonte: Dog CEO · imagem aleatória</p>
+        </article>
+      </section>
+
+      <section class="bottom-note">
+        <span class="bottom-spark">✦</span>
+        <p><strong>Feito para explorar.</strong> Este painel reúne cinco APIs públicas em uma única interface.</p>
+        <button id="refreshAll" class="refresh-button" type="button">↻ Atualizar painel</button>
+      </section>
+    </main>
+
+    <footer> DASHBOARD HUB <span>•</span> Projeto acadêmico de consumo de APIs <span>•</span> HTML, CSS e JavaScript</footer>
+  </div>
+</body>
+</html>
