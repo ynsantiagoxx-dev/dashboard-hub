@@ -1,7 +1,15 @@
 # Dashboard Hub
 
 Dashboard web responsivo que consome cinco APIs públicas usando HTML5, CSS3 e JavaScript.
+Minha atividade – Engenharia de Software
 
+Projeto: Dashboard Hub
+
+Descrição: Atividade acadêmica desenvolvida utilizando tecnologias de desenvolvimento web.
+
+Link para acessar a atividade:https://ynsantiagoxx-dev.github.io/dashboard-hub/?utm_source=chatgpt.com
+
+"Visualizar meu projeto" (https://ynsantiagoxx-dev.github.io/dashboard-hub/)
 ## Como executar
 1. Extraia o arquivo ZIP.
 2. Abra a pasta `dashboard-hub`.
